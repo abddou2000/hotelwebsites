@@ -1,0 +1,6 @@
+tools/raw/
+tools/node_modules/
+tools/package/
+tools/*.tgz
+tools/*.png
+__pycache__/

@@ -1,0 +1,39 @@
+✓ [bloquant] mobile:no-horizontal-scroll — ok
+✓ [bloquant] mobile:cta-above-fold — ok
+! [majeur] mobile:touch-targets>=44px — Skyflowork · Riads
+✓ [majeur] mobile:min-font>=14px — min 14px
+! [majeur] mobile:font-families<=3 — Bricolage Grotesque, Instrument Serif, Aref Ruqaa, Arial
+✓ [bloquant] mobile:js-errors — ok
+✓ [mineur] mobile:load<4s(local) — 1099 ms
+✓ [bloquant] tablet:no-horizontal-scroll — ok
+✓ [bloquant] tablet:cta-above-fold — ok
+! [majeur] tablet:font-families<=3 — Bricolage Grotesque, Instrument Serif, Aref Ruqaa, Arial
+✓ [bloquant] tablet:js-errors — ok
+✓ [mineur] tablet:load<4s(local) — 1074 ms
+✓ [bloquant] desktop:no-horizontal-scroll — ok
+✓ [bloquant] desktop:cta-above-fold — ok
+! [majeur] desktop:font-families<=3 — Bricolage Grotesque, Instrument Serif, Aref Ruqaa, Arial
+✓ [bloquant] desktop:js-errors — ok
+✓ [mineur] desktop:load<4s(local) — 1137 ms
+✓ [majeur] seo:title-10-60 — 54 car. « Skyflowork · Dix portes — sites pour riads à Marrakech »
+! [majeur] seo:description-120-160 — 177 car.
+✓ [bloquant] seo:one-h1 — 1 h1
+✓ [majeur] seo:heading-order — ok
+✓ [majeur] seo:lang — fr
+✓ [mineur] seo:og-image — https://riads.skyflowork.com/p/og.jpg
+✓ [mineur] seo:canonical — 
+✓ [majeur] seo:json-ld — ProfessionalService
+✓ [mineur] seo:favicon — 
+✓ [bloquant] a11y:img-alt — 0 img sans alt
+✓ [bloquant] a11y:form-labels — 0 champ(s) sans label
+✓ [majeur] a11y:empty-links — 0
+✓ [majeur] a11y:reduced-motion — ok
+✓ [majeur] perf:img-dimensions — 0 img sans width/height (CLS)
+✓ [mineur] perf:img-lazy — 0 img hors hero sans loading=lazy
+✓ [bloquant] content:banned-phrases — ok
+✓ [majeur] content:placeholders — 0 placeholder(s) restant(s) — à valider avec le client avant mise en ligne
+✓ [bloquant] conv:contact-links — tel:0 wa:5
+✓ [majeur] links:anchors-exist — ok
+✓ [bloquant] a11y:reduced-motion-content-visible — 0 bloc(s) invisibles en reduced-motion
+
+Bloquants: 0 · Avertissements: 5 · Captures: /home/claude/pf/qa

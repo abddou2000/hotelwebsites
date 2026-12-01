@@ -1,0 +1,230 @@
+{
+  "url": "http://127.0.0.1:34621/index.html",
+  "date": "2026-12-01T10:36:07.596Z",
+  "checks": [
+    {
+      "id": "mobile:no-horizontal-scroll",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "mobile:cta-above-fold",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "mobile:touch-targets>=44px",
+      "level": "majeur",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "mobile:min-font>=14px",
+      "level": "majeur",
+      "ok": true,
+      "detail": "min 14px"
+    },
+    {
+      "id": "mobile:font-families<=3",
+      "level": "majeur",
+      "ok": true,
+      "detail": "Bricolage Grotesque, Instrument Serif, Aref Ruqaa"
+    },
+    {
+      "id": "mobile:js-errors",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "mobile:load<4s(local)",
+      "level": "mineur",
+      "ok": true,
+      "detail": "1230 ms"
+    },
+    {
+      "id": "tablet:no-horizontal-scroll",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "tablet:cta-above-fold",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "tablet:font-families<=3",
+      "level": "majeur",
+      "ok": true,
+      "detail": "Bricolage Grotesque, Instrument Serif, Aref Ruqaa"
+    },
+    {
+      "id": "tablet:js-errors",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "tablet:load<4s(local)",
+      "level": "mineur",
+      "ok": true,
+      "detail": "1068 ms"
+    },
+    {
+      "id": "desktop:no-horizontal-scroll",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "desktop:cta-above-fold",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "desktop:font-families<=3",
+      "level": "majeur",
+      "ok": true,
+      "detail": "Bricolage Grotesque, Instrument Serif, Aref Ruqaa"
+    },
+    {
+      "id": "desktop:js-errors",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "desktop:load<4s(local)",
+      "level": "mineur",
+      "ok": true,
+      "detail": "1145 ms"
+    },
+    {
+      "id": "seo:title-10-60",
+      "level": "majeur",
+      "ok": true,
+      "detail": "54 car. « Skyflowork · Dix portes — sites pour riads à Marrakech »"
+    },
+    {
+      "id": "seo:description-120-160",
+      "level": "majeur",
+      "ok": true,
+      "detail": "139 car."
+    },
+    {
+      "id": "seo:one-h1",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "1 h1"
+    },
+    {
+      "id": "seo:heading-order",
+      "level": "majeur",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "seo:lang",
+      "level": "majeur",
+      "ok": true,
+      "detail": "fr"
+    },
+    {
+      "id": "seo:og-image",
+      "level": "mineur",
+      "ok": true,
+      "detail": "https://dix-portes-riads.vercel.app/p/og.jpg"
+    },
+    {
+      "id": "seo:canonical",
+      "level": "mineur",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo:json-ld",
+      "level": "majeur",
+      "ok": true,
+      "detail": "ProfessionalService"
+    },
+    {
+      "id": "seo:favicon",
+      "level": "mineur",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "a11y:img-alt",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "0 img sans alt"
+    },
+    {
+      "id": "a11y:form-labels",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "0 champ(s) sans label"
+    },
+    {
+      "id": "a11y:empty-links",
+      "level": "majeur",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "a11y:reduced-motion",
+      "level": "majeur",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "perf:img-dimensions",
+      "level": "majeur",
+      "ok": true,
+      "detail": "0 img sans width/height (CLS)"
+    },
+    {
+      "id": "perf:img-lazy",
+      "level": "mineur",
+      "ok": true,
+      "detail": "0 img hors hero sans loading=lazy"
+    },
+    {
+      "id": "content:banned-phrases",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "content:placeholders",
+      "level": "majeur",
+      "ok": true,
+      "detail": "0 placeholder(s) restant(s) — à valider avec le client avant mise en ligne"
+    },
+    {
+      "id": "conv:contact-links",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "tel:0 wa:5"
+    },
+    {
+      "id": "links:anchors-exist",
+      "level": "majeur",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "a11y:reduced-motion-content-visible",
+      "level": "bloquant",
+      "ok": true,
+      "detail": "0 bloc(s) invisibles en reduced-motion"
+    }
+  ],
+  "blocking": 0,
+  "warnings": 0
+}
