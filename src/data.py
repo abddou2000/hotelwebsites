@@ -1,6 +1,6 @@
 BRAND = "Skyflowork"
 WA = "212600000000"   # [À CONFIRMER] numéro WhatsApp de vente
-SITE = "https://dix-portes-riads.vercel.app"  # remplacé par l'URL Vercel au déploiement
+SITE = "https://hotelwebsites-three.vercel.app"  # remplacé par l'URL Vercel au déploiement
 THEMES = [
  ("01-seuil","Seuil","العتبة","L'arche de la porte s'ouvre du derb vers le patio, chambre par chambre.",["Paper texture","Arche qui s'ouvre"]),
  ("02-lanternes","Lanternes","الفوانيس","La nuit tombe sur le patio : le curseur devient lanterne, des braises montent.",["Blurred photos","Lumière au curseur"]),
