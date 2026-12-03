@@ -91,13 +91,11 @@ const mm=gsap.matchMedia();
 mm.add('(min-width:900px)',()=>{
   const tr=$('.derb__track'),bar=$('.derb__bar');
   const dist=()=>tr.scrollWidth-innerWidth;
-  const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.derb__pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,
+  const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.derb__pin',start:'top top',end:()=>'+='+dist(),pin:true,anticipatePin:1,scrub:.6,invalidateOnRefresh:true,
     onUpdate:s=>bar.style.setProperty('--p',s.progress)}});
-  $$('.door').forEach(d=>{
-    gsap.fromTo(d.querySelector('.arch'),{rotateY:-12,transformPerspective:900},{rotateY:12,ease:'none',scrollTrigger:{trigger:d,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
-    gsap.fromTo(d.querySelector('.arch__in img'),{xPercent:-4,scale:1.1},{xPercent:4,scale:1.1,ease:'none',scrollTrigger:{trigger:d,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
-  });
 });
+if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+addEventListener('load',()=>ScrollTrigger.refresh());
 gsap.utils.toArray('.rise').forEach(el=>gsap.from(el,{y:50,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
 gsap.from('.final__arch',{scaleY:.3,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'center center',scrub:true}});
 })();
