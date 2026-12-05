@@ -168,7 +168,13 @@ h2 i{font-style:normal;color:var(--acc)}
 }
 </style>
 
-</head>
+<style id="hf-css">.hfv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hf-band{position:relative;height:min(86svh,820px);overflow:hidden;background:#0d0705;color:#f4e6d4;display:grid;align-items:end}
+.hf-band .hfv{opacity:.92}.hf-band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(10 5 3 / .75),transparent 45%)}
+.hf-band .cap{position:relative;z-index:2;padding:0 max(20px,6vw) 7vh;max-width:900px}
+.hf-band .cap p{margin:0;font-size:clamp(1rem,.6vw + .9rem,1.2rem);opacity:.85}
+.hf-band .cap h2{margin:.2em 0 0;font-size:clamp(2rem,4vw + .5rem,4.4rem);line-height:1}
+@media (prefers-reduced-motion:reduce){.hfv[data-loop]{display:none}}</style></head>
 <body id="top" class="">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site-header">
@@ -179,7 +185,7 @@ h2 i{font-style:normal;color:var(--acc)}
 <main id="main">
 <section class="dive" aria-labelledby="h1">
  <div class="stage">
-  <img class="full" src="../../assets/patio.webp" srcset="../../assets/patio-s.webp 800w, ../../assets/patio.webp 1600w" sizes="100vw" width="1536" height="864" alt="Le patio du riad : oranger, fontaine en zellige et arcs en stuc" fetchpriority="high" decoding="async"><div class="shade"></div>
+  <img class="full" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FijWc34wxQJUJQVCEg2Pd6Ei0d/a47a4397-1843-472b-a36a-369d16e44ae3.webp" sizes="100vw" width="1536" height="864" alt="Le patio du riad : oranger, fontaine en zellige et arcs en stuc" fetchpriority="high" decoding="async"><div class="shade"></div>
   <div class="top"><span>Riad · Mouassine, Marrakech</span><span>31.63° N · 7.99° O</span></div>
   <h1 id="h1" class="word" aria-label="Riad Nouara"><span>N</span><span>O</span><span>U</span><span>A</span><span>R</span><span>A</span></h1>
   <div class="bot"><p>Sept chambres autour d'un patio à l'oranger, à 9 minutes à pied de Jemaa el-Fna. <b>Nouara</b>, la fleur, en darija.</p><a class="btn btn--primary" data-magnetic href="#reserver">Vérifier mes dates</a></div>
@@ -343,4 +349,14 @@ const drop=(x,y)=>{const im=ims[k++%ims.length];gsap.killTweensOf(im);gsap.set(i
 if(M.FINE)tr.addEventListener('mousemove',e=>{const r=tr.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-lx,y-ly)>90){drop(x,y);lx=x;ly=y}});
 else ScrollTrigger.create({trigger:tr,start:'top 70%',end:'bottom 30%',onToggle:s=>{if(s.isActive){tr._iv=setInterval(()=>drop(gsap.utils.random(60,tr.clientWidth-60),gsap.utils.random(80,tr.clientHeight-80)),450)}else clearInterval(tr._iv)}});
 })();</script>
-</body></html>
+<script id="hf-js">(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vs=[...document.querySelectorAll('video.hfv')];
+vs.forEach(v=>{const p=v.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!RM)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'150px'});
+vs.filter(v=>v.hasAttribute('data-loop')).forEach(v=>io.observe(v));
+vs.filter(v=>v.hasAttribute('data-scrub')).forEach(v=>{const sec=v.closest('section')||v.parentElement;let d=0,t=0,c=0,raf;
+ v.addEventListener('loadedmetadata',()=>{d=v.duration;v.pause()});if(v.readyState>=1){d=v.duration}
+ const upd=()=>{const r=sec.getBoundingClientRect(),h=Math.max(1,r.height-innerHeight*.4);t=Math.min(1,Math.max(0,-r.top/h));cancelAnimationFrame(raf);raf=requestAnimationFrame(tk)};
+ const tk=()=>{c+=(t-c)*.2;if(Math.abs(t-c)<.002)c=t;if(d&&!v.seeking)v.currentTime=Math.min(d-.05,c*d);if(c!==t)raf=requestAnimationFrame(tk)};
+ if(RM)return;addEventListener('scroll',upd,{passive:true});upd()});
+})();</script><!--hf--></body></html>

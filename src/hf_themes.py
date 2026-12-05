@@ -66,7 +66,7 @@ PLAN = {
  '04-mosaique': lambda s: after_img(s, 'assets/zellige.webp', vid('mosaique.mp4')) if has('mosaique.mp4') else (swap_src(s, 'assets/zellige.webp', 'mosaique.webp') if has('mosaique.webp') else s),
  '05-horizon': lambda s: after_img(s, 'assets/atlas.webp', vid('horizon.mp4')) if has('horizon.mp4') else (swap_src(s, 'assets/atlas.webp', 'horizon.webp') if has('horizon.webp') else s),
  '06-affiche': lambda s: after_img(s, 'class="duo"', vid('affiche.mp4','duo')) if has('affiche.mp4') else (swap_src(s, 'class="duo"', 'affiche.webp') if has('affiche.webp') else s),
- '07-nouara':  lambda s: after_img(s, 'class="full"', vid('nouara.mp4','full')) if has('nouara.mp4') else s,
+ '07-nouara':  lambda s: after_img(s, 'class="full"', vid('nouara.mp4','full')) if has('nouara.mp4') else (swap_src(s, 'class="full"', 'nouara.webp') if has('nouara.webp') else s),
  '08-lentille': lambda s: swap_src(s, 'assets/patio.webp" srcset', 'lentille.webp') if has('lentille.webp') else s,
  '09-plan':    lambda s: after_section(s, 'hero', f'<section class="hf-band" aria-label="Du plan au riad">{vid("plan.mp4","","scrub")}<div class="cap"><p>Relevé n° 14 · du trait au tadelakt</p><h2>Le plan devient la maison.</h2></div></section>') if has('plan.mp4') else s,
  '10-cinema':  lambda s: after_section(s, 'reel', f'<section class="hf-band" aria-label="Bande-annonce">{vid("cinema.mp4")}<div class="cap"><p>Bande-annonce · 10 secondes</p><h2>Du derb à la terrasse, <i>sans couper.</i></h2></div></section>') if has('cinema.mp4') else s,
