@@ -202,3 +202,57 @@ footer strong{color:var(--plaster)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ===== Higgsfield : film du derb (héros), portes à deux battants, fonds vidéo ===== */
+.hero{display:block;min-height:0;background:var(--night);color:var(--plaster)}
+.hero::after{z-index:2;opacity:.18;mix-blend-mode:overlay}
+.hero__pin{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;align-items:center;isolation:isolate}
+.film{position:absolute;inset:0;z-index:-2;background:var(--night)}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.film video{opacity:0;transition:opacity .6s}
+.film.is-ready video{opacity:1}
+.film__scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgb(29 12 6 / .86) 0%,rgb(29 12 6 / .62) 38%,rgb(29 12 6 / .05) 70%),linear-gradient(0deg,rgb(29 12 6 / .55),transparent 30%)}
+.hero__in{display:block;padding-block:110px 70px}
+.hero__copy{max-width:640px}
+.hero h1{color:var(--plaster);text-shadow:0 2px 30px rgb(20 8 4 / .35)}
+.hero h1 em{color:#ffc58f}
+.hero__sub{color:#f3dcc6}
+.hero .kicker{color:#f0b47f}
+.hero .btn--line{color:var(--plaster);border-color:rgb(244 230 212 / .7)}
+.hero__end{position:absolute;left:0;right:0;bottom:16%;text-align:right;opacity:0;pointer-events:none}
+.hero__end p{margin:0 0 0 auto;max-width:16ch;font:400 clamp(2rem,3.6vw + .4rem,4.2rem)/1 var(--f-d);color:var(--plaster);text-shadow:0 4px 40px rgb(20 8 4 / .6)}
+.hero__end em{color:#ffc58f}
+.hero__meta{color:#f3dcc6;z-index:2}
+@media (max-width:899px){
+  .film img,.film video{object-position:58% 50%}
+  .film__scrim{background:linear-gradient(0deg,rgb(29 12 6 / .9) 0%,rgb(29 12 6 / .55) 55%,rgb(29 12 6 / .25) 100%)}
+  .hero__in{align-self:end;padding-block:110px 64px}
+  .hero__end{bottom:auto;top:22%;text-align:center}.hero__end p{margin-inline:auto}
+}
+
+/* portes : la photo Higgsfield en deux battants qui s'ouvrent sur le thème */
+.door .arch__in{perspective:1100px}
+.leaf{position:absolute;top:0;bottom:0;width:50.4%;overflow:hidden;z-index:1;transition:transform 1.25s var(--ease),filter 1.25s var(--ease);backface-visibility:hidden;will-change:transform}
+.leaf img{position:absolute;top:0;height:100%;width:198.4%;max-width:none;object-fit:cover;object-position:50% 40%;transition:none!important;transform:none!important}
+.leaf.l{left:0;transform-origin:0 50%}.leaf.l img{left:0}
+.leaf.r{right:0;transform-origin:100% 50%}.leaf.r img{right:0}
+.leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,rgb(20 8 4 / .35));opacity:.6}
+.leaf.r::after{background:linear-gradient(270deg,transparent 70%,rgb(20 8 4 / .35))}
+.door:hover .leaf.l,.door:focus-visible .leaf.l,.door.is-open .leaf.l{transform:rotateY(-82deg);filter:brightness(.55)}
+.door:hover .leaf.r,.door:focus-visible .leaf.r,.door.is-open .leaf.r{transform:rotateY(82deg);filter:brightness(.55)}
+.door .arch__in>img{transform:scale(1.12)}
+.door:hover .arch__in>img,.door.is-open .arch__in>img{transform:scale(1)}
+.door__go{z-index:4}
+
+/* fonds vidéo */
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.calc__v{z-index:-1;mix-blend-mode:multiply;opacity:.38}
+.final__v{z-index:-2;opacity:.62}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,rgb(60 20 8 / .55),rgb(30 10 4 / .85))}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}.bgv{display:none}}
+.top:not(.is-solid){color:var(--plaster)}
+.top:not(.is-solid) .btn--line{color:var(--plaster);border-color:rgb(244 230 212 / .6)}
+.hero h1{font-size:clamp(2.9rem,4.6vw + .8rem,6.6rem)}
+.hero__sub{margin:22px 0 28px;max-width:40ch}
+@media (min-width:900px){.hero__in{padding-block:96px 110px}}

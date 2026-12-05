@@ -79,13 +79,33 @@ function portal(a,e){
 }
 $$('a.door, a.hero__door').forEach(a=>a.addEventListener('click',e=>portal(a,e)));
 
+/* --- portes : s'ouvrent quand elles arrivent au centre --- */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-open',e.isIntersecting)),{rootMargin:'0px -32% 0px -32%',threshold:.6});
+  $$('a.door').forEach(d=>io.observe(d));
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
+  if(!RM)$$('video.bgv').forEach(v=>vio.observe(v));
+}
+
 /* --- GSAP : entrée + derb horizontal --- */
 if(!window.gsap||RM)return;
 gsap.registerPlugin(ScrollTrigger);
 gsap.from('.hero h1 .l>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.1,delay:.1});
-gsap.from('.hero__door',{y:60,rotate:2,duration:1.4,ease:'power3.out',delay:.3});
-gsap.to('.hero__door',{yPercent:-14,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-gsap.to('.hero__copy',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+/* film du derb : le défilement pousse la porte (vidéo Higgsfield lue image par image) */
+(function film(){
+  const f=$('.film'),v=$('.film__v');if(!f||!v)return;
+  let dur=0,target=0,cur=0,raf;
+  const ready=()=>{dur=v.duration||0;if(dur){f.classList.add('is-ready');v.pause();v.currentTime=0.001}};
+  v.addEventListener('loadedmetadata',ready);if(v.readyState>=1)ready();
+  const tick=()=>{cur+=(target-cur)*.18;if(Math.abs(target-cur)<.002)cur=target;if(dur&&!v.seeking)v.currentTime=Math.min(dur-.05,cur*dur);if(cur!==target)raf=requestAnimationFrame(tick)};
+  const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'+='+innerHeight*1.6,pin:'.hero__pin',scrub:.4,anticipatePin:1,
+    onUpdate:s=>{target=s.progress;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}}});
+  tl.to('.hero__copy',{y:-60,autoAlpha:0,ease:'power1.in',duration:.35},0)
+    .to('.hero__meta',{autoAlpha:0,duration:.15},0)
+    .to('.film__scrim',{opacity:.25,duration:.4},0.05)
+    .to('.hero__end',{autoAlpha:1,y:0,duration:.25},.72).from('.hero__end p',{y:40,duration:.25},.72)
+    .to({},{duration:.03});
+})();
 
 const mm=gsap.matchMedia();
 mm.add('(min-width:900px)',()=>{

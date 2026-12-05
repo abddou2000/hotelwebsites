@@ -39,7 +39,7 @@ def index():
     doors = "".join(f"""
 <a class="door" href="/voir/{s}/" aria-label="Ouvrir le thème {E(n)}">
   {plaque(s[:2], n, a)}
-  <div class="arch"><div class="arch__in"><img src="/p/shots/{s}-m.webp" alt="Aperçu mobile du thème {E(n)}" width="640" height="1385" loading="lazy"></div></div>
+  <div class="arch"><div class="arch__in"><img src="/p/shots/{s}-m.webp" alt="Aperçu mobile du thème {E(n)}" width="640" height="1385" loading="lazy"><span class="leaf l" aria-hidden="true"><img src="/assets/hf/door-{s[:2]}-s.webp" alt="" width="720" height="964" loading="lazy"></span><span class="leaf r" aria-hidden="true"><img src="/assets/hf/door-{s[:2]}-s.webp" alt="" width="720" height="964" loading="lazy"></span></div></div>
   <span class="door__go">Entrer →</span>
   <div class="door__floor"></div>
   <h3>{E(n)}</h3>
@@ -59,20 +59,23 @@ def index():
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <canvas id="wall" aria-hidden="true"></canvas>
-  <div class="wrap hero__in">
-    <div class="hero__copy">
-      <div class="kicker">Sites pour riads · Marrakech</div>
-      <h1 id="hero-title"><span class="l"><span>Dix portes.</span></span><span class="l"><span>Derrière chacune,</span></span><span class="l"><span><em>votre riad</em> en ligne.</span></span></h1>
-      <p class="hero__sub">Des sites faits pour les riads, maisons d'hôtes et auberges de la médina : vos vraies photos, vos chambres, vos prix, et la réservation directe sur WhatsApp. Ouvrez une porte, le site s'affiche en entier.</p>
-      <div class="hero__cta"><a class="btn btn--blue" href="#derb">Ouvrir les portes ↓</a><a class="btn btn--line" href="{WA_MAIN}" target="_blank" rel="noopener">{WAI}WhatsApp</a></div>
+  <div class="hero__pin">
+    <div class="film" aria-hidden="true">
+      <img class="film__poster" src="/assets/hf/derb-0.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <video class="film__v" muted playsinline preload="auto" poster="/assets/hf/derb-0.webp"><source src="/assets/hf/derb.mp4" type="video/mp4"></video>
     </div>
-    <a class="hero__door" href="/voir/{THEMES[0][0]}/" aria-label="Ouvrir le thème affiché">
-      <div class="arch"><div class="arch__in cycle">{cyc}</div></div>
-      {plaque("01", THEMES[0][1], THEMES[0][2])}
-    </a>
+    <div class="film__scrim" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <div class="kicker">Sites pour riads · Marrakech</div>
+        <h1 id="hero-title"><span class="l"><span>Dix portes.</span></span><span class="l"><span>Derrière chacune,</span></span><span class="l"><span><em>votre riad</em> en ligne.</span></span></h1>
+        <p class="hero__sub">Des sites faits pour les riads, maisons d'hôtes et auberges de la médina : vos vraies photos, vos chambres, vos prix, et la réservation directe sur WhatsApp. Ouvrez une porte, le site s'affiche en entier.</p>
+        <div class="hero__cta"><a class="btn btn--blue" href="#derb">Ouvrir les portes ↓</a><a class="btn btn--line" href="{WA_MAIN}" target="_blank" rel="noopener">{WAI}WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="hero__end wrap" aria-hidden="true"><p>Le voyageur pousse la porte.<br><em>Votre site fait le reste.</em></p></div>
+    <div class="wrap hero__meta" aria-hidden="true"><span>31,63° N · 7,99° O</span><span>Défiler pour pousser la porte</span></div>
   </div>
-  <div class="wrap hero__meta" aria-hidden="true"><span>31,63° N · 7,99° O</span><span>Défiler pour entrer dans le derb</span></div>
 </section>
 
 <section class="derb" id="derb" aria-labelledby="derb-title">
@@ -95,6 +98,7 @@ def index():
 </section>
 
 <section class="calc" id="calcul" aria-labelledby="calc-title">
+  <video class="bgv calc__v" muted playsinline loop preload="none" poster="/assets/hf/ombre-0.webp" data-src="/assets/hf/ombre.mp4" aria-hidden="true"></video>
   <div class="wrap calc__grid">
     <div class="rise">
       <div class="kicker">Pourquoi un site à vous</div>
@@ -156,6 +160,7 @@ def index():
 </section>
 
 <section class="final" aria-labelledby="final-title">
+  <video class="bgv final__v" muted playsinline loop preload="none" poster="/assets/hf/nuit-0.webp" data-src="/assets/hf/nuit.mp4" aria-hidden="true"></video>
   <div class="final__arch" aria-hidden="true"></div>
   <div class="wrap">
     <h2 id="final-title" class="rise">Quelle porte pour <em>votre riad</em> ?</h2>
