@@ -7,13 +7,20 @@ TH = os.path.join(ROOT, 'site', 'themes'); HF = os.path.join(ROOT, 'site', 'asse
 A = '../../assets/hf/'
 MARK = '<!--hf-->'
 
-def has(f): return os.path.exists(os.path.join(HF, f))
+# Préversion : médias encore hébergés chez Higgsfield (src/hf_remote.json, nom -> URL).
+# Une fois les fichiers copiés dans site/assets/hf, le local passe devant.
+import json
+RJ = os.path.join(ROOT, 'src', 'hf_remote.json')
+REMOTE = json.load(open(RJ)) if os.path.exists(RJ) else {}
+def local(f): return os.path.exists(os.path.join(HF, f))
+def has(f): return local(f) or f in REMOTE
+def url(f): return A + f if local(f) else REMOTE[f]
 
 def vid(name, cls='', mode='loop', poster=''):
     p = f' poster="{A}{poster}"' if poster else ''
     pre = 'auto' if mode == 'scrub' else 'metadata'
     return (f'<video class="hfv {cls}".strip() muted playsinline loop preload="{pre}"{p} data-{mode} aria-hidden="true">'
-            f'<source src="{A}{name}" type="video/mp4"></video>').replace('".strip()', '"')
+            f'<source src="{url(name)}" type="video/mp4"></video>').replace('".strip()', '"')
 
 def after_img(s, pat, html):
     """insère html juste après le premier <img ...> qui contient pat"""
@@ -25,7 +32,7 @@ def swap_src(s, pat, new):
     """remplace src/srcset du premier <img> qui contient pat par l'image Higgsfield"""
     m = re.search(r'<img\b[^>]*' + re.escape(pat) + r'[^>]*>', s)
     if not m: raise SystemExit(f'img introuvable : {pat}')
-    tag = re.sub(r'\ssrcset="[^"]*"', '', m.group(0)); tag = re.sub(r'\ssrc="[^"]*"', f' src="{A}{new}"', tag, 1)
+    tag = re.sub(r'\ssrcset="[^"]*"', '', m.group(0)); tag = re.sub(r'\ssrc="[^"]*"', f' src="{url(new)}"', tag, 1)
     return s[:m.start()] + tag + s[m.end():]
 
 def after_section(s, cls, html):
