@@ -162,7 +162,13 @@ h1 i,h2 i{color:var(--acc)}
 }
 </style>
 
-</head>
+<style id="hf-css">.hfv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hf-band{position:relative;height:min(86svh,820px);overflow:hidden;background:#0d0705;color:#f4e6d4;display:grid;align-items:end}
+.hf-band .hfv{opacity:.92}.hf-band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(10 5 3 / .75),transparent 45%)}
+.hf-band .cap{position:relative;z-index:2;padding:0 max(20px,6vw) 7vh;max-width:900px}
+.hf-band .cap p{margin:0;font-size:clamp(1rem,.6vw + .9rem,1.2rem);opacity:.85}
+.hf-band .cap h2{margin:.2em 0 0;font-size:clamp(2rem,4vw + .5rem,4.4rem);line-height:1}
+@media (prefers-reduced-motion:reduce){.hfv[data-loop]{display:none}}</style></head>
 <body id="top" class="">
 <div class="grain" aria-hidden="true"></div><div class="pre" aria-hidden="true"><span class="c">0</span><p>Riad Nouara présente</p></div><a class="skip" href="#main">Aller au contenu</a>
 <header class="site-header">
@@ -176,7 +182,7 @@ h1 i,h2 i{color:var(--acc)}
   <div class="title-card"><div><h1 id="h1" data-split="chars" data-now="2.2">Riad <i>Nouara</i></h1><p>Un riad à Mouassine · Marrakech · 7 chambres</p><a class="btn btn--primary" data-magnetic href="#reserver" style="margin-top:28px">Vérifier mes dates</a></div></div>
   <div class="caps" aria-hidden="true"><div class="cap"><span class="pl">Plan 1</span><div><h2>Le derb</h2><p>Une porte cloutée, une main de Fatma. Rien ne laisse deviner ce qu'il y a derrière.</p></div></div><div class="cap"><span class="pl">Plan 2</span><div><h2>Le patio</h2><p>L'oranger, la fontaine en zellige, et le ciel découpé en carré.</p></div></div><div class="cap"><span class="pl">Plan 3</span><div><h2>La chambre</h2><p>Sept chambres, du lin blanc, du cèdre, la lumière du patio par la fenêtre.</p></div></div><div class="cap"><span class="pl">Plan 4</span><div><h2>Le hammam</h2><p>Sous la voûte, la vapeur et les étoiles de lumière. Rien que pour vous.</p></div></div><div class="cap"><span class="pl">Plan 5</span><div><h2>La terrasse</h2><p>Le soleil tombe derrière la Koutoubia, l'Atlas devient rose.</p></div></div><div class="cap"><span class="pl">Plan 6</span><div><h2>La nuit</h2><p>Cent lanternes s'allument dans le patio. Le dîner est servi.</p></div></div><span class="tc">00:00:00</span></div>
  </div>
-</section>
+</section><section class="hf-band" aria-label="Bande-annonce"><video class="hfv " muted playsinline loop preload="metadata" data-loop aria-hidden="true"><source src="../../assets/hf/nuit.mp4" type="video/mp4"></video><div class="cap"><p>Bande-annonce · 10 secondes</p><h2>Du derb à la terrasse, <i>sans couper.</i></h2></div></section>
 <section class="intro" aria-labelledby="in-t"><div class="wrap"><h2 id="in-t" class="sr">La maison</h2>
  <p class="big" data-split>Une maison de 1932, restaurée en 2019. Sept chambres autour d'un patio, <i>à 9 minutes à pied de Jemaa el-Fna.</i></p>
  <div class="credits"><span>Accueil<b>Hassan</b></span><span>Cuisine<b>Fatima</b></span><span>Hammam<b>Naïma</b></span></div>
@@ -350,4 +356,14 @@ ScrollTrigger.create({trigger:'.reel',start:'top top',end:'bottom bottom',scrub:
  scr.style.setProperty('--bar',(7+Math.sin(P*Math.PI)*4)+'svh');}});
 gsap.set(caps,{opacity:0});
 })();</script>
-</body></html>
+<script id="hf-js">(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vs=[...document.querySelectorAll('video.hfv')];
+vs.forEach(v=>{const p=v.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!RM)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'150px'});
+vs.filter(v=>v.hasAttribute('data-loop')).forEach(v=>io.observe(v));
+vs.filter(v=>v.hasAttribute('data-scrub')).forEach(v=>{const sec=v.closest('section')||v.parentElement;let d=0,t=0,c=0,raf;
+ v.addEventListener('loadedmetadata',()=>{d=v.duration;v.pause()});if(v.readyState>=1){d=v.duration}
+ const upd=()=>{const r=sec.getBoundingClientRect(),h=Math.max(1,r.height-innerHeight*.4);t=Math.min(1,Math.max(0,-r.top/h));cancelAnimationFrame(raf);raf=requestAnimationFrame(tk)};
+ const tk=()=>{c+=(t-c)*.2;if(Math.abs(t-c)<.002)c=t;if(d&&!v.seeking)v.currentTime=Math.min(d-.05,c*d);if(c!==t)raf=requestAnimationFrame(tk)};
+ if(RM)return;addEventListener('scroll',upd,{passive:true});upd()});
+})();</script><!--hf--></body></html>
